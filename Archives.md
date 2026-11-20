@@ -1,4 +1,4 @@
-The server exposes **275 functions** across **16 modules**. Use the module name as `module_name` in `astroquery_execute`.
+The server exposes **274 functions** across **16 modules**. Use the module name as `module_name` in `astroquery_execute`.
 
 | Archive | Module name | Functions | Description |
 |---|---|---|---|
@@ -13,7 +13,7 @@ The server exposes **275 functions** across **16 modules**. Use the module name 
 | [NASA Exoplanet Archive](Archive-NASA-Exoplanet-Archive) | `nea` | 9 | Confirmed exoplanets, host stars and mission data. |
 | [Gaia](Archive-Gaia) | `gaia` | 40 | ESA Gaia mission archive (astrometry, photometry, spectra). |
 | [SDSS](Archive-SDSS) | `sdss` | 18 | Sloan Digital Sky Survey imaging and spectroscopy. |
-| [ALMA](Archive-ALMA) | `alma` | 23 | Atacama Large Millimeter/submillimeter Array science archive. |
+| [ALMA](Archive-ALMA) | `alma` | 22 | Atacama Large Millimeter/submillimeter Array science archive. |
 | [ESA Hubble](Archive-ESA-Hubble) | `esa_hubble` | 23 | ESA Hubble Space Telescope archive (eHST). |
 | [ESA JWST](Archive-ESA-JWST) | `esa_jwst` | 26 | ESA James Webb Space Telescope archive. |
 | [XMM-Newton](Archive-XMM-Newton) | `xmm_newton` | 11 | ESA XMM-Newton Science Archive. |

@@ -1,4 +1,4 @@
-**astroquery-mcp v0.1.0**
+**astroquery-mcp main**
 
 - [[Home]]
 - [[MCP Tools|MCP-Tools]]

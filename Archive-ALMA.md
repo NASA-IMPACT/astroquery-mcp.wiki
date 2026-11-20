@@ -2,13 +2,12 @@ Atacama Large Millimeter/submillimeter Array science archive.
 
 - **Module name:** `alma`
 - **Python class:** `astroquery.alma.Alma`
-- **Functions:** 23
+- **Functions:** 22
 
 Call any function below with the `astroquery_execute` MCP tool. Descriptions are taken from the upstream astroquery/astropy docstrings.
 
 | Function | Summary |
 |---|---|
-| [`auth`](#auth) | Authentication session information for passing credentials to an OIDC instance |
 | [`authenticated`](#authenticated) | Alma.authenticated |
 | [`clear_cache`](#clear_cache) | Removes all cache files. |
 | [`download_and_extract_files`](#download_and_extract_files) | Given a list of tarball URLs, it extracts all the FITS files (or |
@@ -33,35 +32,6 @@ Call any function below with the `astroquery_execute` MCP tool. Descriptions are
 | [`reset_cache_location`](#reset_cache_location) | Resets the cache location to the default astropy cache |
 
 ## Functions
-
-### `auth`
-
-Authentication session information for passing credentials to an OIDC instance
-
-```python
-Alma.auth(*args, **kwargs)
-```
-
-**Call via MCP**
-
-```python
-astroquery_execute(
-    module_name="alma",
-    function_name="auth",
-    params={},
-)
-```
-
-Assumes an OIDC system like Keycloak with a preconfigured client app called "oidc" to validate against.
-This does not use Tokens in the traditional OIDC sense, but rather uses the Keycloak specific endpoint
-to validate a username and password.  Passwords are then kept in a Python keyring.
-
-**Parameters**
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `*args` |  |  |  |
-| `**kwargs` |  |  |  |
 
 ### `authenticated`
 

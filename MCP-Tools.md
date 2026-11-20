@@ -37,7 +37,9 @@ List available functions for a module.
 
 **Returns**
 
-Dict with function_count and list of functions with name, description, parameters.
+Dict with function_count and list of functions with name, kind, description,
+parameters. kind is "metadata" (results returned inline) or "retrieval" (fetches
+files, which are returned as artifact descriptors).
 
 ## `astroquery_get_function_info`
 
@@ -80,11 +82,18 @@ Execute any astroquery function.
 | `module_name` **(required)** | string |  | Module name (e.g., 'simbad', 'mast', 'ads', 'vizier') |
 | `function_name` **(required)** | string |  | Function name (e.g., 'query_object', 'query_region') |
 | `params` | object or null | `null` | Parameters to pass to the function. Special handling:<br>- Coordinates: Pass as {"ra": 10.68, "dec": 41.27} or object name string<br>- Radius: Pass as {"value": 5, "unit": "arcmin"} or just a number (arcmin) |
-| `max_rows` | integer | `20` | Maximum rows returned for MAST query_region results (default: 20). The response reports total_rows and truncated so callers can tell. |
+| `max_rows` | integer | `20` | Maximum rows kept per result table, for every module and function (default: 20). Each table reports row_count (rows returned), total_rows and truncated so callers can tell rows were dropped. Raise it, or narrow the query (smaller radius, filters, TOP in ADQL), when more rows are needed. |
 
 **Returns**
 
-Dict with success status and serialized result (tables converted to dicts).
+Dict with success status, kind ("metadata" or "retrieval") and serialized result
+(tables converted to dicts). Science products (FITS images and spectra, downloaded
+files, binary data, large arrays) are never inlined: in "result" they appear as
+{"artifact_id", "filename"} references, and the response's "artifacts" list describes
+each file with archive, product_id, filename, content_type, content_encoding,
+size_bytes, sha256, download_url, local_path, resource_uri and, for FITS files,
+fits_summary (HDU names/shapes and key header cards). Retrieval functions save files
+in a fresh folder of the server's artifact store unless you pass an output folder.
 
 **Examples**
 
@@ -108,6 +117,12 @@ astroquery_execute("mast", "query_region", {
 astroquery_execute("vizier", "query_object", {
     "object_name": "M31",
     "catalog": "II/246"
+})
+
+# Retrieval: SDSS images come back as artifact descriptors, not pixel data
+astroquery_execute("sdss", "get_images", {
+    "coordinates": {"ra": 179.689, "dec": -0.454},
+    "band": "r"
 })
 ```
 
@@ -178,7 +193,7 @@ paper = ads_get_paper(bibcode, include_abstract=True)
 
 ## Server instructions
 
-This text is sent to the AI client when it connects, to explain how to use the tools.
+This text is sent to the SI client when it connects, to explain how to use the tools.
 
 ```markdown
 MCP server for astronomical data queries via astroquery.
@@ -216,4 +231,14 @@ Example generic workflow:
 
 Note: Generic astroquery_execute() for ADS returns every field ADS has for each paper.
 Use ads_query_compact() instead for shorter results.
+
+## Science products (FITS images, spectra, tarballs)
+Functions are either kind="metadata" (catalog rows, product lists: returned inline) or
+kind="retrieval" (download_*, get_images, get_spectra, get_product, ...: fetch files).
+Retrieval results never contain file contents. Each file is saved on the server and described
+in the response's "artifacts" list: archive, product_id, filename, content_type, size_bytes,
+sha256, download_url (archive URL when known), local_path, resource_uri, and for FITS a short
+header summary. Discover with metadata functions first (e.g. mast get_product_list), then
+retrieve only what is needed. The file bytes are available via the resource_uri
+(astroquery://artifacts/{artifact_id}) for the client, not for the model context.
 ```
